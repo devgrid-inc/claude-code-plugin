@@ -1,0 +1,14 @@
+{
+  "$comment": "Single source of truth for where local Agent Skills live on disk. Every DevGrid command and hook that discovers, materializes, or guards skills reads THIS file — do not hardcode paths elsewhere. Adding support for a new tool = add one entry here. Paths ending without a leading '~' or '.' are treated relative to the repo root. 'roles' controls capability: 'discover' = DevGrid reads/lists/offers-to-push skills here (never writes); 'materialize' = DevGrid writes and manages skills here (sync target, lock-tracked, drift-checked, edit-guarded). Third-party tool roots (cursor, codex) are discover-only ingestion sources: DevGrid surfaces them and lets the user adopt them by pushing, but never writes into another tool's directory.",
+  "version": 1,
+  "roots": [
+    { "tool": "claude", "label": "Claude Code", "scope": "personal", "path": "~/.claude/skills", "roles": ["discover", "materialize"] },
+    { "tool": "claude", "label": "Claude Code", "scope": "repo",     "path": ".claude/skills",  "roles": ["discover", "materialize"] },
+    { "tool": "agents", "label": "AGENTS.md",   "scope": "personal", "path": "~/.agents/skills", "roles": ["discover", "materialize"] },
+    { "tool": "agents", "label": "AGENTS.md",   "scope": "repo",     "path": ".agents/skills",  "roles": ["discover", "materialize"] },
+    { "tool": "cursor", "label": "Cursor",      "scope": "personal", "path": "~/.cursor/skills", "roles": ["discover"] },
+    { "tool": "cursor", "label": "Cursor",      "scope": "repo",     "path": ".cursor/skills",  "roles": ["discover"] },
+    { "tool": "codex",  "label": "Codex",       "scope": "personal", "path": "~/.codex/skills",  "roles": ["discover"] },
+    { "tool": "codex",  "label": "Codex",       "scope": "repo",     "path": ".codex/skills",   "roles": ["discover"] }
+  ]
+}

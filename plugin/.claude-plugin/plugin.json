@@ -1,0 +1,19 @@
+{
+  "name": "devgrid",
+  "version": "1.1.0",
+  "description": "DevGrid for Claude Code — agent skills, repo intelligence, and more, governed by your org",
+  "author": {
+    "name": "DevGrid",
+    "url": "https://devgrid.io"
+  },
+  "homepage": "https://github.com/devgrid-inc/claude-code-plugin",
+  "repository": "https://github.com/devgrid-inc/claude-code-plugin",
+  "license": "MIT",
+  "keywords": ["devgrid", "skills", "governance"],
+  "mcpServers": {
+    "devgrid": {
+      "type": "http",
+      "url": "${DEVGRID_MCP_URL:-https://api.devgrid.io/mcp}"
+    }
+  }
+}
