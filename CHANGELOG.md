@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- README: added a Privacy and data section (what is sent to DevGrid, what stays local) and a link to the DevGrid Privacy Statement.
+
 ## 1.1.0
 
 - Skills commands: setup, sync, list, status, add, remove, pin, push, plus the `devgrid-skills-manager` agent and the skill-authoring skill.

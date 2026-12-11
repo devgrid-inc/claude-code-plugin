@@ -66,6 +66,13 @@ Leave `Write` and `Edit` out if you want to keep approving the file changes that
 - Activation tracking records explicit reads of `SKILL.md` for DevGrid-managed skills; skills loaded automatically may not be counted.
 - Repo-scope drift is detected by the plugin; the server does not report it.
 
+## Privacy and data
+
+- **Account and skills:** commands talk to the DevGrid MCP server (`https://api.devgrid.io/mcp` by default) using your DevGrid login. Skill names, versions and content hashes are exchanged to plan installs; skills you choose to push are uploaded for review.
+- **Skill-read telemetry:** a hook records when you open a DevGrid-managed `SKILL.md`. It stores the file path, session ID and timestamp in a local file (`.devgrid/.telemetry-spool.jsonl`). That file is sent to DevGrid the next time you run a `/devgrid:skills:*` command, then cleared. Nothing is sent in the background, and nothing is recorded for files that aren't skills.
+- **Local-only:** hooks never make network calls and never read your credentials. The plugin does not send your source code.
+- See the [DevGrid Privacy Statement](https://www.devgrid.io/privacy/) for how DevGrid handles your data.
+
 ## Support
 
 Open an issue in this repository, or contact your DevGrid administrator.
